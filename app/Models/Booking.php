@@ -27,7 +27,7 @@ use Illuminate\Support\Facades\DB;
  * @property int $attendees
  * @property string $status
  * @property int|null $approved_by
- * @property \Carbon\CarbonImmutable|null $reminder_sent_at
+ * @property CarbonImmutable|null $reminder_sent_at
  * @property-read Facility $facility
  * @property-read User $user
  * @property-read User|null $approver
