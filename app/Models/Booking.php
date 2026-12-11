@@ -27,6 +27,7 @@ use Illuminate\Support\Facades\DB;
  * @property int $attendees
  * @property string $status
  * @property int|null $approved_by
+ * @property \Carbon\CarbonImmutable|null $reminder_sent_at
  * @property-read Facility $facility
  * @property-read User $user
  * @property-read User|null $approver
@@ -60,7 +61,7 @@ class Booking extends Model
 
     protected $fillable = [
         'tenant_id', 'facility_id', 'user_id', 'starts_at', 'ends_at',
-        'purpose', 'attendees', 'status', 'approved_by',
+        'purpose', 'attendees', 'status', 'approved_by', 'reminder_sent_at',
     ];
 
     protected function casts(): array
@@ -68,6 +69,7 @@ class Booking extends Model
         return [
             'starts_at' => 'immutable_datetime',
             'ends_at' => 'immutable_datetime',
+            'reminder_sent_at' => 'immutable_datetime',
         ];
     }
 
